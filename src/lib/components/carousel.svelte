@@ -11,6 +11,11 @@
         if (i >= images.length)
             i = 0
     }
+
+    $effect(() => {
+        document.documentElement.dataset.hideScrollbars = String(imageViewerEnabled);
+        document.documentElement.dataset.disableScrolling = String(imageViewerEnabled);
+    });
 </script>
 
 {#snippet NavigationArrows()}
@@ -36,22 +41,32 @@
     </button>
 </div>
 
-<div class="fixed left-0 top-0 bottom-0 right-0 flex justify-center items-center text-white w-screen h-screen bg-black/75 aspect-video {!imageViewerEnabled && "hidden"}">
-    <div class=" text-white w-full h-full">
-        <img class="m-0 w-full h-full object-contain" alt="" src={images[i]}/>
-    </div>
-
+<!-- Fullscreen viewer -->
+<div
+    class="fixed flex flex-col left-0 top-0 bottom-0 right-0 justify-center items-center text-white w-screen h-screen bg-black/75 aspect-video
+    {!imageViewerEnabled && "hidden"}"
+>
     <button
         title="Quit Fullscreen"
         aria-label="QuitFullscreen"
-        class="fixed cursor-pointer right-0 top-0 w-8 h-8 bg-white/10 {!imageViewerEnabled && "hidden"}"
+        class="cursor-pointer self-end w-8 h-8 bg-white/10 {!imageViewerEnabled && "hidden"}"
         onclick={() => {imageViewerEnabled = !imageViewerEnabled}}>
         &#66327;
     </button>
 
+    <div class=" text-white w-full h-full">
+        <img class="m-0 w-full h-full object-contain" alt="" src={images[i]}/>
+    </div>
+
     {@render NavigationArrows()}
 </div>
 
-
 <style>
+    :global(html[data-hide-scrollbars="true"] *::-webkit-scrollbar) {
+        width: 0 !important;
+    }
+
+    :global(html[data-disable-scrolling="true"] body) {
+        overflow: hidden;
+    }
 </style>
