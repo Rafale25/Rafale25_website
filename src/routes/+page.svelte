@@ -98,7 +98,7 @@
             name:'Slime',
             link:'/projects/slime',
             img:'./slime.png',
-            description:'Blob simulation using compute shaders.',
+            description:'Physarum simulation using compute shaders.',
             date: 'Sep 2021',
             tags:['OpenGL', 'GLSL', 'Compute Shaders'],
             type: Type.Graphic,
