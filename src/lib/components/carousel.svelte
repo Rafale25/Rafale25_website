@@ -72,10 +72,10 @@
 </script>
 
 {#snippet NavigationArrows()}
-    <button onclick={() => increment(-1)} class="absolute left-0 top-1/2 -translate-y-1/2 p-2 rounded-r-sm bg-black/50">
+    <button onclick={() => increment(-1)} class="absolute left-0 top-1/2 -translate-y-1/2 px-2 py-4 rounded-r-sm bg-gray-500/40 cursor-pointer hover:brightness-150 transition-all duration-50">
         <span>&lt;</span>
     </button>
-    <button onclick={() => increment(1)} class="absolute right-0 top-1/2 -translate-y-1/2 p-2 rounded-l-sm bg-black/50">
+    <button onclick={() => increment(1)} class="absolute right-0 top-1/2 -translate-y-1/2 px-2 py-4 rounded-l-sm bg-gray-500/40 cursor-pointer hover:brightness-150 transition-all duration-50">
         <span>&gt;</span>
     </button>
 {/snippet}
@@ -98,13 +98,13 @@
  <LazyMotion features={pinchFeatures}>
     <div
         bind:this={viewer}
-        class="fixed flex flex-col left-0 top-0 bottom-0 right-0 justify-center items-center text-white w-screen h-screen bg-black/75 aspect-video
+        class="fixed flex flex-col p-8 left-0 top-0 bottom-0 right-0 justify-center items-center text-white w-screen h-screen bg-black/75 aspect-video
         {!imageViewerEnabled && "hidden"}"
     >
         <button
             title="Quit Fullscreen"
             aria-label="QuitFullscreen"
-            class="cursor-pointer self-end w-8 h-8 bg-white/10 {!imageViewerEnabled && "hidden"}"
+            class="cursor-pointer self-end w-10 h-10 bg-gray-500/40 {!imageViewerEnabled && "hidden"} cursor-pointer hover:brightness-150 transition-all duration-50 rounded-sm"
             onclick={() => {imageViewerEnabled = !imageViewerEnabled}}>
             &#66327;
         </button>
@@ -114,7 +114,7 @@
                 style={{ x, y, scale }}
                 src={images[i]}
                 alt="Zoomable image"
-                class="m-0 w-full h-full object-contain cursor-grab touch-none"
+                class="m-0 w-full h-full object-contain touch-none"
                 drag
                 dragMomentum={false}
                 onDragEnd={() => {
