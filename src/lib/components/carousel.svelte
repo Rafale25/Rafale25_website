@@ -56,11 +56,11 @@
     });
 
     onMount(() => {
-        function preventSafariZoom(e) {
+        function handleWheel(e) {
             e.preventDefault();
         }
 
-        viewer.addEventListener('wheel', preventSafariZoom, {
+        viewer.addEventListener('wheel', handleWheel, {
             passive: false
         });
 
