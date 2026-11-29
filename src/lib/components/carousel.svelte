@@ -1,8 +1,45 @@
 <script>
+    import { onMount } from 'svelte';
+    import {
+        LazyMotion,
+        motion,
+        useMotionValue,
+        animate,
+        pinchFeatures
+    } from '@humanspeak/svelte-motion';
+
     let { images } = $props()
 
     let i = $state(0)
-    let imageViewerEnabled = $state(false);
+    let viewer = null
+    let imageViewerEnabled = $state(true);
+
+    const x = useMotionValue(0)
+    const y = useMotionValue(0)
+    const scale = useMotionValue(1)
+
+    function resetViewerViewport() {
+        x.jump(0)
+        y.jump(0)
+        scale.jump(1)
+        // animate(x, 0, { type: 'spring', stiffness: 300, damping: 30 })
+        // animate(y, 0, { type: 'spring', stiffness: 300, damping: 30 })
+        // animate(scale, 1, { type: 'spring', stiffness: 300, damping: 30 })
+    }
+
+    function resetViewerViewportAnimate() {
+        animate(x, 0, {
+            type: 'tween',
+            duration: 0.1,
+            ease: 'easeOut'
+        });
+
+        animate(y, 0, {
+            type: 'tween',
+            duration: 0.1,
+            ease: 'easeOut'
+        });
+    }
 
     function increment(v) {
         i += v
@@ -10,12 +47,28 @@
             i = images.length - 1
         if (i >= images.length)
             i = 0
+        resetViewerViewport()
     }
 
     $effect(() => {
         document.documentElement.dataset.hideScrollbars = String(imageViewerEnabled);
         document.documentElement.dataset.disableScrolling = String(imageViewerEnabled);
     });
+
+    onMount(() => {
+        function preventSafariZoom(e) {
+            e.preventDefault();
+        }
+
+        viewer.addEventListener('wheel', preventSafariZoom, {
+            passive: false
+        });
+
+        return () => {
+            viewer.removeEventListener('wheel', handleWheel);
+        };
+    })
+
 </script>
 
 {#snippet NavigationArrows()}
@@ -42,25 +95,51 @@
 </div>
 
 <!-- Fullscreen viewer -->
-<div
-    class="fixed flex flex-col left-0 top-0 bottom-0 right-0 justify-center items-center text-white w-screen h-screen bg-black/75 aspect-video
-    {!imageViewerEnabled && "hidden"}"
->
-    <button
-        title="Quit Fullscreen"
-        aria-label="QuitFullscreen"
-        class="cursor-pointer self-end w-8 h-8 bg-white/10 {!imageViewerEnabled && "hidden"}"
-        onclick={() => {imageViewerEnabled = !imageViewerEnabled}}>
-        &#66327;
-    </button>
+ <LazyMotion features={pinchFeatures}>
+    <div
+        bind:this={viewer}
+        class="fixed flex flex-col left-0 top-0 bottom-0 right-0 justify-center items-center text-white w-screen h-screen bg-black/75 aspect-video
+        {!imageViewerEnabled && "hidden"}"
+    >
+        <button
+            title="Quit Fullscreen"
+            aria-label="QuitFullscreen"
+            class="cursor-pointer self-end w-8 h-8 bg-white/10 {!imageViewerEnabled && "hidden"}"
+            onclick={() => {imageViewerEnabled = !imageViewerEnabled}}>
+            &#66327;
+        </button>
 
-    <div class=" text-white w-full h-full">
-        <img class="m-0 w-full h-full object-contain" alt="" src={images[i]}/>
+        <div class="text-white w-full h-full">
+            <motion.img
+                style={{ x, y, scale }}
+                src={images[i]}
+                alt="Zoomable image"
+                class="m-0 w-full h-full object-contain cursor-grab touch-none"
+                drag
+                dragMomentum={false}
+                onDragEnd={() => {
+                    if (scale.get() <= 1.001)
+                        resetViewerViewportAnimate()
+                }}
+                pinch={{
+                    scale: { min: 1, max: 50 },
+                    rotate: false,
+                    pan: true,
+                    elastic: 0,
+
+                    onMove: () => {
+                        if (scale.get() <= 1.001)
+                            resetViewerViewportAnimate()
+                    }
+                }}
+            />
+
+            <!-- <img class="m-0 w-full h-full object-contain" alt="" src={images[i]}/> -->
+        </div>
+
+        {@render NavigationArrows()}
     </div>
-
-    {@render NavigationArrows()}
-</div>
-
+</LazyMotion>
 <style>
     :global(html[data-hide-scrollbars="true"] *::-webkit-scrollbar) {
         width: 0 !important;
