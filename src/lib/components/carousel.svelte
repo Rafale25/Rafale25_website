@@ -64,9 +64,9 @@
             passive: false
         });
 
-        return () => {
-            viewer.removeEventListener('wheel', handleWheel);
-        };
+        // return () => {
+        //     viewer.removeEventListener('wheel', handleWheel);
+        // };
     })
 
 </script>
