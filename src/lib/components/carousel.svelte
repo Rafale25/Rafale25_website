@@ -12,7 +12,7 @@
 
     let i = $state(0)
     let viewer = null
-    let imageViewerEnabled = $state(true);
+    let imageViewerEnabled = $state(false);
 
     const x = useMotionValue(0)
     const y = useMotionValue(0)
