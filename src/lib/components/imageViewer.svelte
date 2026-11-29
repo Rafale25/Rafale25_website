@@ -9,6 +9,7 @@
     } from '@humanspeak/svelte-motion';
 
     let { images } = $props()
+    const isSingleImage = $derived(images.length == 1)
 
     let i = $state(0)
     let viewer = null
@@ -72,33 +73,40 @@
 </script>
 
 {#snippet NavigationArrows()}
+{#if !isSingleImage}
     <button onclick={() => increment(-1)} class="absolute left-0 top-1/2 -translate-y-1/2 px-2 py-4 rounded-r-sm bg-gray-500/40 cursor-pointer hover:brightness-150 transition-all duration-50">
         <span>&lt;</span>
     </button>
     <button onclick={() => increment(1)} class="absolute right-0 top-1/2 -translate-y-1/2 px-2 py-4 rounded-l-sm bg-gray-500/40 cursor-pointer hover:brightness-150 transition-all duration-50">
         <span>&gt;</span>
     </button>
+{/if}
 {/snippet}
 
-<div class="relative text-white w-full h-auto aspect-video rounded-xl">
-    <img class="w-full h-full m-0 object-cover" alt="" src={images[i]}/>
+<div class="carousel relative z-0 text-white w-full h-auto rounded-xl"
+>
+    <button class="block"
+        onclick={() => {imageViewerEnabled = !imageViewerEnabled}}
+    >
+        <img class="w-full h-full m-0 object-cover" alt="" src={images[i]}/>
+    </button>
 
     {@render NavigationArrows()}
 
-    <button
+    <!-- <button
         title="Fullscreen"
         aria-label="Fullscreen"
         class="absolute cursor-pointer flex right-0 w-8 h-auto self-end {imageViewerEnabled && "hidden"}"
         onclick={() => {imageViewerEnabled = !imageViewerEnabled}}>
         <img class="m-0" alt="fullscreen icon" src="/enlarge.svg"/>
-    </button>
+    </button> -->
 </div>
 
 <!-- Fullscreen viewer -->
  <LazyMotion features={pinchFeatures}>
     <div
         bind:this={viewer}
-        class="fixed flex flex-col p-8 left-0 top-0 bottom-0 right-0 justify-center items-center text-white w-screen h-screen bg-black/75 aspect-video
+        class="fixed z-9999 flex flex-col p-8 left-0 top-0 bottom-0 right-0 justify-center items-center text-white w-screen h-screen bg-black/75 aspect-video
         {!imageViewerEnabled && "hidden"}"
     >
         <button
@@ -140,6 +148,7 @@
         {@render NavigationArrows()}
     </div>
 </LazyMotion>
+
 <style>
     :global(html[data-hide-scrollbars="true"] *::-webkit-scrollbar) {
         width: 0 !important;

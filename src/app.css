@@ -147,4 +147,8 @@ main {
     .markdown img {
         @apply max-w-full h-auto rounded-lg my-6;
     }
+
+    .markdown .carousel {
+        @apply my-6;
+    }
 }
