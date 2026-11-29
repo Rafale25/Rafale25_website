@@ -96,7 +96,7 @@
         },
         {
             name:'Slime',
-            link:'https://github.com/Rafale25/Slime_simulation',
+            link:'/projects/slime',
             img:'./slime.png',
             description:'Blob simulation using compute shaders.',
             date: 'Sep 2021',
