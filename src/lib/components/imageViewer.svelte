@@ -138,7 +138,7 @@
             &#66327;
         </button>
 
-        <div class="text-white w-full my-auto bg-amber-600">
+        <div class="text-white w-full my-auto">
             <motion.img
                 style={{ x, y, scale }}
                 src={images[i]}
