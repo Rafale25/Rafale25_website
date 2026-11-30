@@ -63,14 +63,36 @@
 
         viewer.addEventListener('wheel', handleWheel, {
             passive: false
-        });
+        })
 
-        // return () => {
-        //     viewer.removeEventListener('wheel', handleWheel);
-        // };
+        return () => {
+            viewer?.removeEventListener('wheel', handleWheel);
+        };
     })
 
+    function enableViewer(e) {
+        e.currentTarget.blur()
+        imageViewerEnabled = true
+    }
+
+    function disableViewer(e) {
+        imageViewerEnabled = false
+        resetViewerViewport()
+    }
+
+    function onKeyDown(e) {
+        if (e.repeat) return;
+
+        if (e.key == 'Escape' && imageViewerEnabled) {
+            e.preventDefault()
+            e.stopPropagation()
+            disableViewer()
+        }
+    }
+
 </script>
+
+<svelte:window onkeydown={onKeyDown} />
 
 {#snippet NavigationArrows()}
 {#if !isSingleImage}
@@ -86,7 +108,7 @@
 <div class="carousel relative z-0 text-white w-full h-auto rounded-xl"
 >
     <button class="block"
-        onclick={() => {imageViewerEnabled = !imageViewerEnabled}}
+        onclick={enableViewer}
     >
         <img class="w-full h-full m-0 object-cover" alt="" src={images[i]}/>
     </button>
@@ -113,7 +135,7 @@
             title="Quit Fullscreen"
             aria-label="QuitFullscreen"
             class="cursor-pointer self-end w-10 h-10 bg-gray-500/40 {!imageViewerEnabled && "hidden"} cursor-pointer hover:brightness-150 transition-all duration-50 rounded-sm"
-            onclick={() => {imageViewerEnabled = !imageViewerEnabled}}>
+            onclick={disableViewer}>
             &#66327;
         </button>
 
