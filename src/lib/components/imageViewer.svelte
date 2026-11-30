@@ -105,9 +105,8 @@
 {/if}
 {/snippet}
 
-<div class="carousel relative z-0 text-white w-full h-auto rounded-xl"
->
-    <button class="block"
+<div class="carousel relative z-0 text-white w-full h-auto aspect-video">
+    <button class="block m-0 p-0 w-full h-full"
         onclick={enableViewer}
     >
         <img class="w-full h-full m-0 object-cover" alt="" src={images[i]}/>
@@ -128,23 +127,23 @@
  <LazyMotion features={pinchFeatures}>
     <div
         bind:this={viewer}
-        class="fixed z-9999 flex flex-col p-8 left-0 top-0 bottom-0 right-0 justify-center items-center text-white w-screen h-screen bg-black/75 aspect-video
+        class="fixed z-9999 flex flex-col px-8 py-4 gap-3 left-0 top-0 bottom-0 right-0 justify-center-safe items-center text-white w-screen h-screen bg-black/75
         {!imageViewerEnabled && "hidden"}"
     >
         <button
             title="Quit Fullscreen"
             aria-label="QuitFullscreen"
-            class="cursor-pointer self-end w-10 h-10 bg-gray-500/40 {!imageViewerEnabled && "hidden"} cursor-pointer hover:brightness-150 transition-all duration-50 rounded-sm"
+            class="cursor-pointer self-end min-w-10 min-h-10 bg-gray-500/40 {!imageViewerEnabled && "hidden"} cursor-pointer hover:brightness-150 transition-all duration-50 rounded-sm"
             onclick={disableViewer}>
             &#66327;
         </button>
 
-        <div class="text-white w-full h-full">
+        <div class="text-white w-full my-auto bg-amber-600">
             <motion.img
                 style={{ x, y, scale }}
                 src={images[i]}
                 alt="Zoomable image"
-                class="m-0 w-full h-full object-contain touch-none"
+                class="m-0 w-full h-fit object-contain touch-none"
                 drag
                 dragMomentum={false}
                 onDragEnd={() => {
