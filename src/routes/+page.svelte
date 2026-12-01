@@ -24,7 +24,7 @@
         },
         {
             name:'Pathtracer',
-            link:'raytracer',
+            link:'/projects/pathtracer',
             img:'https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/pathtraced_raymarching_4.webp',
             description:'Pathtracer in browser with raytracing and raymarching implementation.',
             date: 'Oct 2024',
