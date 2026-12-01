@@ -60,7 +60,7 @@
         },
         {
             name:'Run Hunt Repeat',
-            link:'https://rafale25.itch.io/run-hunt-repeat',
+            link:'/projects/runhuntrepeat',
             img:'https://img.itch.zone/aW1hZ2UvMTczMTQ2OC8xMDE5MzU2NC5wbmc=/original/Uwgfw9.png',
             description:'Game I made for the Ludum Dare 51.',
             date: 'Oct 2022',
