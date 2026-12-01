@@ -18,7 +18,7 @@ Originally based on [Sage Jenson work](https://cargocollective.com/sagejenson/ph
 ![](https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/slime2.png)
 ![](https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/slime3.png)
 
-<VideoWrapper src="https://www.youtube.com/embed/KZuMHmU_23Q?si=ENsF5YhCquNRp6vn"/>
+<VideoWrapper videoId="KZuMHmU_23Q"/>
 
 ---
 

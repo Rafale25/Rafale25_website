@@ -14,7 +14,7 @@ Based on [Craig Reynolds's 'boids' algorithm](https://en.wikipedia.org/wiki/Boid
 
 ---
 
-<VideoWrapper src="https://www.youtube.com/embed/-TCiuQOiyiE?si=WamgrnDHhaJg9osq"/>
+<VideoWrapper videoId="-TCiuQOiyiE"/>
 ---
 
 *Python* - *GLSL* - *Opengl 4.6*

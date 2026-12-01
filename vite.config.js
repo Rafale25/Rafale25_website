@@ -11,7 +11,8 @@ export default defineConfig({
 			adapter: adapter()
 		}),
 		mdsvex({
-			extensions: ['.svx', '.md']
+			extensions: ['.svx', '.md'],
+			components: '#lib/markdown.js'
 		})
 	]
 });

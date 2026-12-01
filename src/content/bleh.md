@@ -36,10 +36,10 @@ Climb the tree to join your beloved with your tongue's strenth !
 ---
 
 ### Gameplay video
-<VideoWrapper src="https://www.youtube.com/embed/A3rZYD88vp8"/>
+<VideoWrapper videoId="A3rZYD88vp8"/>
 
 ### OST
-<VideoWrapper src="https://www.youtube.com/embed/VwmTgcMV_Jo"/>
+<VideoWrapper videoId="VwmTgcMV_Jo"/>
 
 ---
 
