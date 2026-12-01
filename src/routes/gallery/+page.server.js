@@ -24,10 +24,12 @@ async function getScreenshotsFromStorage(supabaseClient, bucketPublicUrl)
         .from('public_storage')
         .list()
 
-    const screenshots = images.map(image => ({
-        url: (bucketPublicUrl + image.name),
-        description: image.id
-    }))
+    const screenshots = images
+        .filter((img) => img.id != null)
+        .map(image => ({
+            url: (bucketPublicUrl + image.name),
+            description: image.id
+        }))
 
     return {screenshots, error}
 }
