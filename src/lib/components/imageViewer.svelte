@@ -138,12 +138,12 @@
             &#66327;
         </button>
 
-        <div class="text-white w-full my-auto">
+        <div class="flex w-full my-auto h-full min-h-0 min-w-0">
             <motion.img
                 style={{ x, y, scale }}
                 src={images[i]}
                 alt="Zoomable image"
-                class="m-0 w-full h-fit object-contain touch-none"
+                class="flex m-0 w-full h-auto object-contain touch-none"
                 drag
                 dragMomentum={false}
                 onDragEnd={() => {
