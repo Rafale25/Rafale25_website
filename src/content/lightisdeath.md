@@ -14,7 +14,6 @@
 Game made for the [Global Game Jam](https://globalgamejam.org/) 2022.\
 Theme: *Duality*
 
-
 ---
 
 ### Gameplay

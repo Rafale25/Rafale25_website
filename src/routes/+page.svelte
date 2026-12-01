@@ -78,7 +78,7 @@
         },
         {
             name:'L-system Visualizer',
-            link:'https://github.com/Rafale25/L-System-Explorer',
+            link:'/projects/lsystem',
             img:'https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/image18.png',
             description:'Visualizer for fractal patterns generated using L-systems.',
             date: 'Jan 2022 (updated Apr 2024)',

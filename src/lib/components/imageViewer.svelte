@@ -8,7 +8,7 @@
         pinchFeatures
     } from '@humanspeak/svelte-motion';
 
-    let { images } = $props()
+    let { images, aspectRatio = '16/9' } = $props()
     const isSingleImage = $derived(images.length == 1)
 
     let i = $state(0)
@@ -105,7 +105,7 @@
 {/if}
 {/snippet}
 
-<div class="carousel relative z-0 text-white w-full h-auto aspect-video">
+<div class="carousel relative z-0 text-white w-full h-auto aspect-[{aspectRatio}]">
     <button class="block m-0 p-0 w-full h-full"
         onclick={enableViewer}
     >
