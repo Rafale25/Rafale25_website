@@ -69,7 +69,7 @@
         },
         {
             name:'Light Is Death',
-            link:'https://rafale25.itch.io/light-is-death',
+            link:'/projects/lightisdeath',
             img:'./light-is-death.png',
             description:'Game I made for the Global Game Jam 2022.',
             date: 'Jan 2022',
