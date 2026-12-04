@@ -9,7 +9,7 @@
     } from '@humanspeak/svelte-motion';
 
     let { images, aspectRatio = '16/9' } = $props()
-    const isSingleImage = $derived(images.length == 1)
+    const isMultipleImages = $derived(images.length > 1)
 
     let i = $state(0)
     let viewer = null
@@ -104,7 +104,7 @@
         <img class="w-full h-full m-0 object-cover" alt="" src={images[i]}/>
     </button>
 
-    {#if !isSingleImage}
+    {#if isMultipleImages}
         <button onclick={() => increment(-1)} class="absolute left-0 top-1/2 -translate-y-1/2 px-2 py-4 rounded-r-sm bg-gray-500/40 cursor-pointer hover:brightness-150 transition-all duration-50">
             <span>&lt;</span>
         </button>
@@ -134,7 +134,7 @@
 
             <div class="flex min-h-0 min-w-0 flex-row items-center w-full h-full">
 
-                {#if !isSingleImage}
+                {#if isMultipleImages}
                     <button onclick={() => increment(-1)} class="flex w-fit h-fit p-4 rounded-sm bg-gray-500/40 cursor-pointer hover:brightness-150 transition-all duration-50">
                         <span>&lt;</span>
                     </button>
@@ -166,16 +166,18 @@
                     />
                 </div>
 
-                {#if !isSingleImage}
+                {#if isMultipleImages}
                     <button onclick={() => increment(1)} class="flex w-fit h-fit p-4 rounded-sm bg-gray-500/40 cursor-pointer hover:brightness-150 transition-all duration-50">
                         <span>&gt;</span>
                     </button>
                 {/if}
             </div>
 
-            <div class="flex items-center justify-center self-center px-4 bg-white/10 rounded-md">
-                <span class="text-gray-200">{i} / {images.length}</span>
-            </div>
+            {#if isMultipleImages}
+                <div class="flex items-center justify-center self-center px-4 bg-white/10 rounded-md">
+                    <span class="text-gray-200">{i + 1} / {images.length}</span>
+                </div>
+            {/if}
         </div>
 
     </div>
