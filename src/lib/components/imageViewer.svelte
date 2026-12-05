@@ -113,6 +113,12 @@
         <button onclick={() => increment(1)} class="absolute right-0 top-1/2 -translate-y-1/2 px-2 py-4 rounded-l-sm bg-gray-500/40 cursor-pointer hover:brightness-150 transition-all duration-50">
             <span>&gt;</span>
         </button>
+
+        {#if isMultipleImages}
+        <div class="absolute items-center justify-center right-0 bottom-0 self-center px-3 m-1 bg-black/50 rounded-md">
+            <span class="text-white">{i + 1} / {images.length}</span>
+        </div>
+        {/if}
     {/if}
 </div>
 
