@@ -29,12 +29,12 @@ The goal is to survive as long as possible.
 ---
 
 <ImageViewer images={[
-    "https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/RunHuntRepeat/rhr_image1.png",
-    "https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/RunHuntRepeat/rhr_image2.png",
-    "https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/RunHuntRepeat/rhr_image3.png",
-    "https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/RunHuntRepeat/rhr_image4.png",
-    "https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/RunHuntRepeat/rhr_image5.png",
-    "https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/RunHuntRepeat/rhr_image6.png"
+    "https://vps.rafale25.dev/cdn/runhuntrepeat/image1.png",
+    "https://vps.rafale25.dev/cdn/runhuntrepeat/image2.png",
+    "https://vps.rafale25.dev/cdn/runhuntrepeat/image3.png",
+    "https://vps.rafale25.dev/cdn/runhuntrepeat/image4.png",
+    "https://vps.rafale25.dev/cdn/runhuntrepeat/image5.png",
+    "https://vps.rafale25.dev/cdn/runhuntrepeat/image6.png",
 ]}/>
 
 

@@ -30,14 +30,14 @@ It features multiplayer, 3D chunks, a large view distance, volumetric lighting a
 
 Some screenshots at different point of time during development.
 
-![](https://vps.rafale25.dev/cdn/MinecraftWish/Showcase/minecraft_01.webp)
-![](https://vps.rafale25.dev/cdn/MinecraftWish/Showcase/minecraft_02.webp)
-![](https://vps.rafale25.dev/cdn/MinecraftWish/Showcase/minecraft_03.webp)
-![](https://vps.rafale25.dev/cdn/MinecraftWish/Showcase/minecraft_04.webp)
-![](https://vps.rafale25.dev/cdn/MinecraftWish/Showcase/minecraft_05.webp)
-![](https://vps.rafale25.dev/cdn/MinecraftWish/Showcase/minecraft_06.webp)
+![](https://vps.rafale25.dev/cdn/MinecraftWish/showcase/minecraft_01.webp)
+![](https://vps.rafale25.dev/cdn/MinecraftWish/showcase/minecraft_02.webp)
+![](https://vps.rafale25.dev/cdn/MinecraftWish/showcase/minecraft_03.webp)
+![](https://vps.rafale25.dev/cdn/MinecraftWish/showcase/minecraft_04.webp)
+![](https://vps.rafale25.dev/cdn/MinecraftWish/showcase/minecraft_05.webp)
+![](https://vps.rafale25.dev/cdn/MinecraftWish/showcase/minecraft_06.webp)
 
-<video src="https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/minecraft_clone/mc_badapple.mp4" controls style="border-radius: 8px;" bind:volume preload="metadata"></video>
+<video src="https://vps.rafale25.dev/cdn/MinecraftWish/showcase/mc_badapple.mp4" controls style="border-radius: 8px;" bind:volume preload="metadata"></video>
 
 <ImageViewer images={[
     "https://vps.rafale25.dev/cdn/MinecraftWish/image018.webp",

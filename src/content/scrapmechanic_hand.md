@@ -18,10 +18,10 @@ To communication the hand data with the game, this steam workshop mod is used:\
 
 ---
 
-![](https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/sm-hand-detection-thumbnail.png)
+![](https://vps.rafale25.dev/cdn/sm_hand/sm-hand-detection-thumbnail.png)
 
-<!-- <video src="https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/Hand_Tracking.mp4" controls style="border-radius: 8px;" bind:volume preload="metadata"></video> -->
-<!-- <video src="https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/ScrapMechanic-hand.mp4" controls style="border-radius: 8px;" bind:volume preload="metadata"></video> -->
+<!-- <video src="https://vps.rafale25.dev/cdn/sm_hand/Hand_Tracking.mp4" controls style="border-radius: 8px;" bind:volume preload="metadata"></video> -->
+<!-- <video src="https://vps.rafale25.dev/cdn/sm_hand/ScrapMechanic-hand.mp4" controls style="border-radius: 8px;" bind:volume preload="metadata"></video> -->
 
 <VideoWrapper videoId="pdIvYXba9r8"/>
 

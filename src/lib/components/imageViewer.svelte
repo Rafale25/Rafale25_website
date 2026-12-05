@@ -11,6 +11,9 @@
     let { images, aspectRatio = '16/9' } = $props()
     const isMultipleImages = $derived(images.length > 1)
 
+    // if (!isMultipleImages)
+    //     aspectRatio = 'auto'
+
     let i = $state(0)
     let viewer = null
     let imageViewerEnabled = $state(false);

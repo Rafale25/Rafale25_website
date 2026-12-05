@@ -11,7 +11,7 @@
 
 ---
 
-<UnityWebGame url={"https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/web_games//Bleh"} name={"Bleh"}/>
+<UnityWebGame url={"https://vps.rafale25.dev/cdn/web_games/Bleh"} name={"Bleh"}/>
 
 ---
 

@@ -14,9 +14,9 @@ Learn more about L-System [here](https://en.wikipedia.org/wiki/L-system).
 
 <ImageViewer
     images={[
-        "https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/image17.png",
-        "https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/image18.png",
-        "https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/image1.png"
+        "https://vps.rafale25.dev/cdn/lsystem/image00.png",
+        "https://vps.rafale25.dev/cdn/lsystem/image01.png",
+        "https://vps.rafale25.dev/cdn/lsystem/image02.png"
     ]}
     aspectRatio="1/1"
 />

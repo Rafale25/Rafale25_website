@@ -1,3 +1,7 @@
+<script>
+    import ImageViewer from '#lib/components/imageViewer.svelte'
+</script>
+
 # Pathtracer
 
 ### -> *[Try here](/pathtracer)*
@@ -8,15 +12,24 @@ Pathtracer made in WebGPU.
 
 ---
 
-![](https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/pathtraced_raymarching_4.webp)
-![](https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/raytracing2.png)
-![](https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/raytracing1.png)
-![](https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/pathtracer_raymarcher_balls_smooth_union.png)
-![](https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/pathtraced_raymarching_3.png)
-![](https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/pathtraced_raymarching_0.png)
-![](https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/pathtraced_raymarching_1.png)
+![](https://vps.rafale25.dev/cdn/pathtracer/pathtraced_raymarching_4.webp)
+![](https://vps.rafale25.dev/cdn/pathtracer/raytracing2.png)
+![](https://vps.rafale25.dev/cdn/pathtracer/raytracing1.png)
+![](https://vps.rafale25.dev/cdn/pathtracer/pathtracer_raymarcher_balls_smooth_union.png)
+![](https://vps.rafale25.dev/cdn/pathtracer/pathtraced_raymarching_3.png)
 
-<video src="https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/fractal.mp4" controls style="border-radius: 8px;" preload="metadata"></video>
+<ImageViewer
+    images={[
+        "https://vps.rafale25.dev/cdn/pathtracer/pathtraced_raymarching_0.png",
+        "https://vps.rafale25.dev/cdn/pathtracer/pathtraced_raymarching_1.png",
+        "https://vps.rafale25.dev/cdn/pathtracer/pathtraced_raymarching_2.png",
+        "https://vps.rafale25.dev/cdn/pathtracer/pathtraced_raymarching_wip.png",
+        "https://vps.rafale25.dev/cdn/pathtracer/image7.png",
+        "https://vps.rafale25.dev/cdn/pathtracer/image8.png",
+    ]}
+/>
+
+<video src="https://vps.rafale25.dev/cdn/pathtracer/fractal.mp4" controls style="border-radius: 8px;" preload="metadata"></video>
 
 ---
 

@@ -14,9 +14,9 @@ Originally based on [Sage Jenson work](https://cargocollective.com/sagejenson/ph
 
 ---
 
-![](https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/slime1.png)
-![](https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/slime2.png)
-![](https://uwjsmorezfnlutlzzebh.supabase.co/storage/v1/object/public/public_storage/slime3.png)
+![](https://vps.rafale25.dev/cdn/physarum/slime1.png)
+![](https://vps.rafale25.dev/cdn/physarum/slime2.png)
+![](https://vps.rafale25.dev/cdn/physarum/slime3.png)
 
 <VideoWrapper videoId="KZuMHmU_23Q"/>
 
