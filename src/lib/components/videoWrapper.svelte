@@ -30,7 +30,6 @@
         title = data.title
         thumbnailUrl = data.thumbnail_url
         authorName = data.author_name
-        console.log(data);
     });
 </script>
 
