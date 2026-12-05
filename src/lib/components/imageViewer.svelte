@@ -18,6 +18,8 @@
     let viewer = null
     let imageViewerEnabled = $state(false);
 
+    let bilinearFiltering = $state(true);
+
     const x = useMotionValue(0)
     const y = useMotionValue(0)
     const scale = useMotionValue(1)
@@ -144,8 +146,15 @@
                 <button
                     title="Quit Fullscreen"
                     aria-label="QuitFullscreen"
-                    class="min-w-10 min-h-10 bg-gray-500/40 {!imageViewerEnabled && "hidden"} cursor-pointer hover:brightness-150 transition-all duration-50 rounded-sm"
-                    onclick={disableViewer}>
+                    onclick={() => bilinearFiltering = !bilinearFiltering}
+                    class="px-2 min-w-10 min-h-10 bg-gray-500/40 {!imageViewerEnabled && "hidden"} cursor-pointer hover:brightness-150 transition-all duration-50 rounded-sm">
+                    {bilinearFiltering ? 'smooth' : 'pixelated'}
+                </button>
+                <button
+                    title="Quit Fullscreen"
+                    aria-label="QuitFullscreen"
+                    onclick={disableViewer}
+                    class="min-w-10 min-h-10 bg-gray-500/40 {!imageViewerEnabled && "hidden"} cursor-pointer hover:brightness-150 transition-all duration-50 rounded-sm">
                     &#66327;
                 </button>
             </div>
@@ -160,7 +169,7 @@
 
                 <div class="flex w-full h-full min-h-0 min-w-0 m-4 overflow-hidden">
                     <motion.img
-                        style={{ x, y, scale }}
+                        style={{ x, y, scale, imageRendering: bilinearFiltering ? 'auto' : 'pixelated' }}
                         src={images[i]}
                         alt="Zoomable image"
                         class="block m-0 w-full h-full min-h-0 min-w-0 object-contain touch-none"
