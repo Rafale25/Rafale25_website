@@ -121,8 +121,15 @@
         class="fixed z-9999 left-0 top-0 bottom-0 right-0 w-full h-screen bg-black/75
         {!imageViewerEnabled && "hidden"}"
     >
-        <div class="flex flex-col gap-4 w-full h-full px-4 py-4">
-            <div class="flex flex-row self-end w-fi gap-4">
+        <!-- svelte-ignore a11y_click_events_have_key_events -->
+        <!-- svelte-ignore a11y_no_static_element_interactions -->
+        <div isQuitButton class="flex flex-col gap-4 w-full h-full px-4 py-4"
+            onclick={ (e) => {
+                if (e.target.hasAttribute('isQuitButton'))
+                    disableViewer()
+            }}
+        >
+            <div class="flex flex-row self-end w-fit gap-4">
                 <button
                     title="Quit Fullscreen"
                     aria-label="QuitFullscreen"
@@ -132,7 +139,7 @@
                 </button>
             </div>
 
-            <div class="flex min-h-0 min-w-0 flex-row items-center w-full h-full">
+            <div isQuitButton class="flex min-h-0 min-w-0 flex-row items-center w-full h-full">
 
                 {#if isMultipleImages}
                     <button onclick={() => increment(-1)} class="flex w-fit h-fit p-4 rounded-sm bg-gray-500/40 cursor-pointer hover:brightness-150 transition-all duration-50">
