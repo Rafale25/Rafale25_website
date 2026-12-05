@@ -97,7 +97,9 @@
 
 <svelte:window onkeydown={onKeyDown} />
 
-<div class="carousel relative z-0 text-white w-full h-auto aspect-[{aspectRatio}]">
+<div class="carousel relative z-0 text-white w-full h-auto"
+    style:aspect-ratio={aspectRatio}
+>
     <button class="block m-0 p-0 w-full h-full"
         onclick={enableViewer}
     >
