@@ -131,18 +131,18 @@
  <LazyMotion features={pinchFeatures}>
     <div
         bind:this={viewer}
-        class="fixed z-9999 inset-0 w-full h-dvh bg-black/75
+        class="fixed z-9000 inset-0 w-full h-dvh bg-black/75
         {!imageViewerEnabled && "hidden"}"
     >
         <!-- svelte-ignore a11y_click_events_have_key_events -->
         <!-- svelte-ignore a11y_no_static_element_interactions -->
-        <div isQuitButton class="flex flex-col gap-4 w-full h-full px-4 py-4"
+        <div isQuitButton class="flex flex-col gap-4 w-full h-full py-4"
             onclick={ (e) => {
                 if (e.target.hasAttribute('isQuitButton'))
                     disableViewer()
             }}
         >
-            <div class="flex flex-row self-end w-fit gap-4">
+            <div class="flex flex-row self-end w-fit gap-4 mx-4">
                 <button
                     title="Quit Fullscreen"
                     aria-label="QuitFullscreen"
@@ -162,12 +162,25 @@
             <div isQuitButton class="flex min-h-0 min-w-0 flex-row items-center w-full h-full">
 
                 {#if isMultipleImages}
-                    <button onclick={() => increment(-1)} class="flex w-fit h-fit p-4 rounded-sm bg-gray-500/40 cursor-pointer hover:brightness-150 transition-all duration-50">
+                    <button onclick={() => increment(-1)} class="hidden sm:flex w-fit h-fit p-4 rounded-sm bg-gray-500/40 cursor-pointer hover:brightness-150 transition-all duration-50">
                         <span>&lt;</span>
                     </button>
                 {/if}
 
-                <div class="flex w-full h-full min-h-0 min-w-0 m-4 overflow-hidden">
+                <div class="relative flex w-full h-full sm:m-2 min-h-0 min-w-0 overflow-hidden"
+                    onclick={(e) => {
+                        // Ignore clicks when zoomed
+                        if (scale.get() > 1.001) return;
+
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+
+                        if (x < rect.width / 2)
+                            increment(-1);
+                        else
+                            increment(1);
+                    }}
+                >
                     <motion.img
                         style={{ x, y, scale, imageRendering: bilinearFiltering ? 'auto' : 'pixelated' }}
                         src={images[i]}
@@ -194,7 +207,7 @@
                 </div>
 
                 {#if isMultipleImages}
-                    <button onclick={() => increment(1)} class="flex w-fit h-fit p-4 rounded-sm bg-gray-500/40 cursor-pointer hover:brightness-150 transition-all duration-50">
+                    <button onclick={() => increment(1)} class="hidden sm:flex w-fit h-fit p-4 rounded-sm bg-gray-500/40 cursor-pointer hover:brightness-150 transition-all duration-50">
                         <span>&gt;</span>
                     </button>
                 {/if}
