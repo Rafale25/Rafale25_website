@@ -24,6 +24,12 @@
     const y = useMotionValue(0)
     const scale = useMotionValue(1)
 
+    const maxDelta = 4
+    let startX
+    let startY
+    let isDragging = false
+
+
     function resetViewerViewport() {
         x.jump(0)
         y.jump(0)
@@ -169,6 +175,11 @@
 
                 <div class="relative flex w-full h-full sm:m-2 min-h-0 min-w-0 overflow-hidden"
                     onclick={(e) => {
+                        if (isDragging) {
+                            isDragging = false
+                            return
+                        }
+
                         // Ignore clicks when zoomed
                         if (scale.get() > 1.001) return;
 
@@ -179,6 +190,21 @@
                             increment(-1);
                         else
                             increment(1);
+                    }}
+
+                    onmousedown={e => {
+                        startX = e.pageX;
+                        startY = e.pageY;
+                        isDragging = false
+                    }}
+                    onmousemove={e => {
+                        const diffX = Math.abs(e.pageX - startX);
+                        const diffY = Math.abs(e.pageY - startY);
+
+                        if (diffX < maxDelta && diffY < maxDelta) {
+                            isDragging = true
+                        }
+
                     }}
                 >
                     <motion.img
