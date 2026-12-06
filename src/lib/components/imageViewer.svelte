@@ -131,7 +131,7 @@
  <LazyMotion features={pinchFeatures}>
     <div
         bind:this={viewer}
-        class="fixed z-9999 left-0 top-0 bottom-0 right-0 w-full h-screen bg-black/75
+        class="fixed z-9999 inset-0 w-full h-dvh bg-black/75
         {!imageViewerEnabled && "hidden"}"
     >
         <!-- svelte-ignore a11y_click_events_have_key_events -->
