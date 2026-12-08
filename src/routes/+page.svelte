@@ -1,4 +1,5 @@
 <script>
+    import { CDN_URL } from '$app/env/public';
     import Navbar from '#lib/components/navbar.svelte'
     import Project from '#lib/components/project.svelte'
     import Footer from '#lib/components/footer.svelte'
@@ -16,7 +17,7 @@
         {
             name:'Bleh',
             link:'/projects/bleh',
-            img:'https://vps.rafale25.dev/cdn/bleh/thumbnail-Bleh.webp',
+            img:`${CDN_URL}/bleh/thumbnail-Bleh.webp`,
             description:'Game made in 48h for the Micro Jam #042 : Frogs',
             date: 'Jun 2025',
             tags:['Unity', 'C#', 'MicroJam'],
@@ -25,7 +26,7 @@
         {
             name:'Pathtracer',
             link:'/projects/pathtracer',
-            img:'https://vps.rafale25.dev/cdn/pathtracer/pathtraced_raymarching_4.webp',
+            img:`${CDN_URL}/pathtracer/pathtraced_raymarching_4.webp`,
             description:'Pathtracer in browser with raytracing and raymarching implementation.',
             date: 'Oct 2024',
             tags:['js', 'WebGPU', 'wgsl'],
@@ -34,7 +35,7 @@
         {
             name:'Minecraft clone',
             link:'/projects/minecraft_clone',
-            img:'https://vps.rafale25.dev/cdn/MinecraftWish/showcase/minecraft_01.webp',
+            img:`${CDN_URL}/MinecraftWish/showcase/minecraft_01.webp`,
             description:'Minecraft clone focused on graphic programming techniques using modern OpenGL with multiplayer support.',
             date: 'May 2024 (updated Feb 2026)',
             tags:['C++', 'OpenGL'],
@@ -43,7 +44,7 @@
         {
             name:'Camera controlled hand - ScrapMechanic',
             link:'/projects/scrapmechanic_hand',
-            img:'https://vps.rafale25.dev/cdn/sm_hand/sm-hand-detection-thumbnail.png',
+            img:`${CDN_URL}/sm_hand/sm-hand-detection-thumbnail.png`,
             description:'Mechanical hand in the game ScrapMechanic controlled by camera recognition.',
             date: 'Apr 2024',
             tags:['Python', 'OpenCV', 'Mediapipe'],
@@ -52,7 +53,7 @@
         {
             name:'Knossos',
             link:'https://primarter.itch.io/knossos',
-            img:'https://vps.rafale25.dev/cdn/knossos/knossos.webp',
+            img:`${CDN_URL}/knossos/knossos.webp`,
             description:'Game Design master\'s game that was made in duo over a period of 3 months in Unity.',
             date: 'Aug 2023',
             tags:['Unity', 'C#'],
@@ -61,7 +62,7 @@
         {
             name:'Run Hunt Repeat',
             link:'/projects/runhuntrepeat',
-            img:'https://vps.rafale25.dev/cdn/runhuntrepeat/image6.png',
+            img:`${CDN_URL}/runhuntrepeat/image6.png`,
             description:'Game I made for the Ludum Dare 51.',
             date: 'Oct 2022',
             tags:['Python', 'Arcade', 'Ludum Dare'],
@@ -70,7 +71,7 @@
         {
             name:'Light Is Death',
             link:'/projects/lightisdeath',
-            img:'https://vps.rafale25.dev/cdn/lightisdeath/light-is-death.png',
+            img:`${CDN_URL}/lightisdeath/light-is-death.png`,
             description:'Game I made for the Global Game Jam 2022.',
             date: 'Jan 2022',
             tags:['Python', 'Arcade', 'GlobalGameJam'],
@@ -79,7 +80,7 @@
         {
             name:'L-system Visualizer',
             link:'/projects/lsystem',
-            img:'https://vps.rafale25.dev/cdn/lsystem/image00.png',
+            img:`${CDN_URL}/lsystem/image00.png`,
             description:'Visualizer for fractal patterns generated using L-systems.',
             date: 'Jan 2022 (updated Apr 2024)',
             tags:['Python', 'OpenGL', 'L-System'],
@@ -88,7 +89,7 @@
         {
             name:'Vine mesh generation',
             link:'https://github.com/Rafale25/Vine_mesh_generation',
-            img:'https://vps.rafale25.dev/cdn/procedural_vines/vine.png',
+            img:`${CDN_URL}/procedural_vines/vine.png`,
             description:'Vine mesh generation using geometry shader.',
             date: 'Oct 2021',
             tags:['OpenGL', 'GLSL', 'Geometry Shaders'],
@@ -97,7 +98,7 @@
         {
             name:'Slime',
             link:'/projects/slime',
-            img:'https://vps.rafale25.dev/cdn/physarum/slime1.png',
+            img:`${CDN_URL}/physarum/slime1.png`,
             description:'Physarum simulation using compute shaders.',
             date: 'Sep 2021',
             tags:['OpenGL', 'GLSL', 'Compute Shaders'],
@@ -115,7 +116,7 @@
         {
             name:'ScrapMechanic injection interface',
             link:'https://github.com/Rafale25/python_injection_interface_SM',
-            img:'https://vps.rafale25.dev/cdn/sm_interface/sm_interface.png',
+            img:`${CDN_URL}/sm_interface/sm_interface.png`,
             description:'Modular interface for sending custom inputs to the game ScrapMechanic through the Injection Mod.',
             date: 'Aug 2021',
             tags:['ScrapMechanic', 'Python', 'DearPygui', 'Pygame'],

@@ -1,4 +1,5 @@
 <script>
+    import { CDN_URL } from '$app/env/public';
     import VideoWrapper from '#lib/components/videoWrapper.svelte'
 </script>
 
@@ -18,10 +19,10 @@ To communication the hand data with the game, this steam workshop mod is used:\
 
 ---
 
-![](https://vps.rafale25.dev/cdn/sm_hand/sm-hand-detection-thumbnail.png)
+![]({CDN_URL}/sm_hand/sm-hand-detection-thumbnail.png)
 
-<!-- <video src="https://vps.rafale25.dev/cdn/sm_hand/Hand_Tracking.mp4" controls style="border-radius: 8px;" bind:volume preload="metadata"></video> -->
-<!-- <video src="https://vps.rafale25.dev/cdn/sm_hand/ScrapMechanic-hand.mp4" controls style="border-radius: 8px;" bind:volume preload="metadata"></video> -->
+<!-- <video src="{CDN_URL}/sm_hand/Hand_Tracking.mp4" controls style="border-radius: 8px;" bind:volume preload="metadata"></video> -->
+<!-- <video src="{CDN_URL}/sm_hand/ScrapMechanic-hand.mp4" controls style="border-radius: 8px;" bind:volume preload="metadata"></video> -->
 
 <VideoWrapper videoId="pdIvYXba9r8"/>
 

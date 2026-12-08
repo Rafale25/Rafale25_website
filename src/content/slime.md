@@ -1,4 +1,5 @@
 <script>
+    import { CDN_URL } from '$app/env/public';
     import VideoWrapper from '#lib/components/videoWrapper.svelte'
 </script>
 
@@ -14,9 +15,9 @@ Originally based on [Sage Jenson work](https://cargocollective.com/sagejenson/ph
 
 ---
 
-![](https://vps.rafale25.dev/cdn/physarum/slime1.png)
-![](https://vps.rafale25.dev/cdn/physarum/slime2.png)
-![](https://vps.rafale25.dev/cdn/physarum/slime3.png)
+![]({CDN_URL}/physarum/slime1.png)
+![]({CDN_URL}/physarum/slime2.png)
+![]({CDN_URL}/physarum/slime3.png)
 
 <VideoWrapper videoId="KZuMHmU_23Q"/>
 

@@ -1,4 +1,5 @@
 <script>
+    import { CDN_URL } from '$app/env/public';
     import VideoWrapper from '#lib/components/videoWrapper.svelte'
     import UnityWebGame from '#lib/components/unityWebGame.svelte'
 </script>
@@ -11,7 +12,7 @@
 
 ---
 
-<UnityWebGame url={"https://vps.rafale25.dev/cdn/web_games/Bleh"} name={"Bleh"}/>
+<UnityWebGame url={CDN_URL + "/web_games/Bleh"} name={"Bleh"}/>
 
 ---
 

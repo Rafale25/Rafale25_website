@@ -1,5 +1,7 @@
+import { CDN_URL } from '$app/env/public';
+
 export const load = async () => {
-    const url = 'https://vps.rafale25.dev/cdn/medias.json'
+    const url = CDN_URL + '/medias.json'
 
     const res = await fetch(url)
 

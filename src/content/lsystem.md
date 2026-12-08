@@ -1,4 +1,5 @@
 <script>
+    import { CDN_URL } from '$app/env/public';
     import ImageViewer from '#lib/components/imageViewer.svelte'
 </script>
 
@@ -14,9 +15,9 @@ Learn more about L-System [here](https://en.wikipedia.org/wiki/L-system).
 
 <ImageViewer
     images={[
-        "https://vps.rafale25.dev/cdn/lsystem/image00.png",
-        "https://vps.rafale25.dev/cdn/lsystem/image01.png",
-        "https://vps.rafale25.dev/cdn/lsystem/image02.png"
+        `${CDN_URL}/lsystem/image00.png`,
+        `${CDN_URL}/lsystem/image01.png`,
+        `${CDN_URL}/lsystem/image02.png`
     ]}
     aspectRatio="1/1"
 />

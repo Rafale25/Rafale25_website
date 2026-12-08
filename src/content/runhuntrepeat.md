@@ -1,4 +1,5 @@
 <script>
+    import { CDN_URL } from '$app/env/public';
     import ImageViewer from '#lib/components/imageViewer.svelte'
     import VideoWrapper from '#lib/components/videoWrapper.svelte'
 </script>
@@ -29,12 +30,12 @@ The goal is to survive as long as possible.
 ---
 
 <ImageViewer images={[
-    "https://vps.rafale25.dev/cdn/runhuntrepeat/image1.png",
-    "https://vps.rafale25.dev/cdn/runhuntrepeat/image2.png",
-    "https://vps.rafale25.dev/cdn/runhuntrepeat/image3.png",
-    "https://vps.rafale25.dev/cdn/runhuntrepeat/image4.png",
-    "https://vps.rafale25.dev/cdn/runhuntrepeat/image5.png",
-    "https://vps.rafale25.dev/cdn/runhuntrepeat/image6.png",
+    `${CDN_URL}/runhuntrepeat/image1.png`,
+    `${CDN_URL}/runhuntrepeat/image2.png`,
+    `${CDN_URL}/runhuntrepeat/image3.png`,
+    `${CDN_URL}/runhuntrepeat/image4.png`,
+    `${CDN_URL}/runhuntrepeat/image5.png`,
+    `${CDN_URL}/runhuntrepeat/image6.png`,
 ]}/>
 
 
