@@ -89,7 +89,7 @@
                         </button>
                     {:else}
                         <button onclick={setImage} class="cursor-default w-full h-auto">
-                            <img class="w-full h-auto object-cover" src="{url}" alt="Hello"/>
+                            <img class="w-full h-auto object-cover" src="{url}" alt="{imageSrc}"/>
                         </button>
                     {/if}
                 </div>
